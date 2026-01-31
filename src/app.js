@@ -8,7 +8,8 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import healthCheckRoute from "./routes/healthCheck.routes.js";
 import authRoute from "./routes/auth.route.js";
-
+import projectRoute from "./routes/project.route.js";
+import taskRoute from "./routes/task.route.js";
 // Initialize Express application
 const app = express();
 
@@ -61,4 +62,7 @@ app.use("/api/v1/healthCheck/", healthCheckRoute);
 // Authentication routes - handles user registration, login, password reset, etc.
 app.use("/api/v1/auth/", authRoute);
 
+app.use("/api/v1/projects/", projectRoute);
+
+app.use("/api/v1/tasks/", taskRoute);
 export default app;

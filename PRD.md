@@ -99,7 +99,7 @@ Project Camp Backend is a RESTful API service designed to support collaborative 
 - `GET /:projectId/members` - List project members (secured)
 - `POST /:projectId/members` - Add project member (secured, Admin only)
 - `PUT /:projectId/members/:userId` - Update member role (secured, Admin only)
-- `DELETE /:projectId/members/:userId` - Remove member (secured, Admin only)
+- 
 
 **Task Routes** (`/api/v1/tasks/`)
 
@@ -111,14 +111,6 @@ Project Camp Backend is a RESTful API service designed to support collaborative 
 - `POST /:projectId/t/:taskId/subtasks` - Create subtask (secured, Admin/Project Admin)
 - `PUT /:projectId/st/:subTaskId` - Update subtask (secured, role-based)
 - `DELETE /:projectId/st/:subTaskId` - Delete subtask (secured, Admin/Project Admin)
-
-**Note Routes** (`/api/v1/notes/`)
-
-- `GET /:projectId` - List project notes (secured, role-based)
-- `POST /:projectId` - Create note (secured, Admin only)
-- `GET /:projectId/n/:noteId` - Get note details (secured, role-based)
-- `PUT /:projectId/n/:noteId` - Update note (secured, Admin only)
-- `DELETE /:projectId/n/:noteId` - Delete note (secured, Admin only)
 
 **Health Check** (`/api/v1/healthcheck/`)
 

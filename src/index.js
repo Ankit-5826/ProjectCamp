@@ -6,8 +6,6 @@
 import app from "./app.js";
 import dotenv from "dotenv";
 import connectDB from "./db/DBConnection.js";
-import sendEmail from "./utils/sendMail.js";
-import { getVerifyEmailContant } from "./utils/emailContantGenerator.js";
 
 // ============ ENVIRONMENT CONFIGURATION ============
 // Load environment variables from .env file

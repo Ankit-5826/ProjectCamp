@@ -7,15 +7,17 @@ import { User } from "../models/users.model.js";
 import ApiError from "../utils/apiError.js";
 import { asyncHandler } from "../utils/async-handler.js";
 import jwt from "jsonwebtoken";
-
+import { ProjectMember } from "../models/projectMember.model.js";
+import mongoose from "mongoose";
+import { AvailableUserRoles } from "../utils/constant.js";
 /**
  * Authentication Request Middleware
- * 
+ *
  * Validates JWT access tokens and attaches authenticated user to request object.
  * Tokens can be provided via:
  * - Cookie: accessToken cookie
  * - Header: Authorization header with "Bearer <token>" format
- * 
+ *
  * @async
  * @middleware
  * @param {Object} req - Express request object
@@ -59,10 +61,45 @@ const authRequest = asyncHandler(async (req, res, next) => {
   // ============ ATTACH USER TO REQUEST ============
   // Attach authenticated user object to request for use in route handlers
   req.user = user;
-  
+  console.log("-----END-----Auth------");
   // Pass control to next middleware/route handler
   next();
 });
 
+// const validateProjectPermission = function(roles = []) => {
+//   asyncHandler(async (req, res, next) => {
+//
+//   });
+// };
+
+const validateProjectPermission = function (roles = []) {
+  return asyncHandler(async (req, res, next) => {
+    let { projectId } = req.body || req.params;
+    if (!projectId) {
+      projectId = req.params.projectId;
+    }
+    if (!projectId) {
+      throw new ApiError(404, "Project Id is missing12121");
+    }
+    const userId = req.user._id;
+
+    const projectMemberData = await ProjectMember.findOne({
+      user: new mongoose.Types.ObjectId(userId),
+      project: new mongoose.Types.ObjectId(projectId),
+    });
+    if (!projectMemberData) {
+      throw new ApiError(404, "Project member is not exist");
+    }
+    const userRole = projectMemberData.role;
+
+    if (!roles.includes(userRole)) {
+      throw new ApiError(
+        403,
+        "You do not have permission to perform this action",
+      );
+    }
+    next();
+  });
+};
 // Export authentication middleware
-export { authRequest };
+export { authRequest, validateProjectPermission };
